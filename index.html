@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>app74-return-input-decoration-2</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    input, button { padding: 10px; font-size: 16px; margin-top: 10px; }
+    p { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>app74-return-input-decoration-2</h1>
+  <p>入力値を工場に入れて、<code>🔷◯◯🔷</code> に加工 → ディスプレイに並べる練習（app73の反復）</p>
+
+  <input id="textInput" type="text" placeholder="文字を入力してください" />
+  <button id="btn">加工して表示</button>
+  <p id="result">ここに表示されます</p>
+
+  <script>
+    // ==================================================
+    // app74-return-input-decoration-2 / script
+    // 目的：入力欄の値を材料にし、加工して return → ディスプレイへ
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    const textInputEl = document.getElementById('textInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義 ---------------------------*/
+    // 加工方法（レシピ）を登録する場所
+    const recipeFunc = (recipeValue) => {
+      // 例：受け取った材料を「🔷◯◯🔷」に加工して出荷する
+      const methodValue = `🔷${recipeValue}🔷`;
+      // const shippingFunc = (text) => { ... return 加工後; };
+      return methodValue;
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    // 材料を準備してレシピを実行する場所
+    const cookFunc = () => {
+      // 1. 入力欄から文字を取得（材料を用意）
+      const inputTextValue = textInputEl.value;
+
+      // 2. 関数に渡して加工してもらう（レシピを適用）
+      // 3. 戻り値を受け取り（完成品を受け取る）
+      const completionValue = recipeFunc(inputTextValue);
+
+      // 4. ディスプレイに並べる（画面に表示）
+      resultEl.textContent = completionValue;
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // ボタンが押されたらメイン処理を実行する
+    // btnEl.addEventListener('click', () => { mainFunc(); });
+    btnEl.addEventListener('click', () => {
+      cookFunc();
+    });
+  </script>
+</body>
+</html>
